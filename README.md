@@ -34,6 +34,8 @@ I implemented the core rasterization pipeline myself after studying the Tiny Ren
 
 The TGA image I/O helper (`tgaimage.cpp` and `tgaimage.h`) is adapted from the upstream Tiny Renderer implementation. Its required attribution and license notice are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for a short map of the source files and rendering flow.
+
 ## Current limitations
 
 - The sample path assumes triangular faces; arbitrary polygon triangulation is not implemented.
