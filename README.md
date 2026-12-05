@@ -30,7 +30,7 @@ Keep `african_head.obj` and `african_head_diffuse.tga` in the working directory.
 
 ## Learning and authorship
 
-I implemented the core rasterization pipeline myself after studying the Tiny Renderer tutorial. AI assistance accounted for an estimated 20–30% of the overall work, mainly around OBJ parsing details and explanations; the core matrix, rasterization, depth-testing, interpolation, and shading pipeline was written by me.
+After studying the Tiny Renderer educational material, I independently wrote the core rasterization and mathematical pipeline in this repository. The TGA image I/O helper is adapted from the upstream project and is separately attributed below.
 
 The TGA image I/O helper (`tgaimage.cpp` and `tgaimage.h`) is adapted from the upstream Tiny Renderer implementation. Its required attribution and license notice are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
