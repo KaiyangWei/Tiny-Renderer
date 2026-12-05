@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.exe
+
+# Build output
+build/
+out/
+x64/
+Debug/
+Release/
+
+# Temporary compiler files
+*.obj.tmp
