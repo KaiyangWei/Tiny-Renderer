@@ -1,43 +1,42 @@
-# Tiny Software Renderer (C++)
+# Independent C++ Software Rasterizer
 
-This is my tiny software renderer project, finished in about four days.  
-I am new to graphics programming, but I tried to understand every step by writing comments and linking code to linear algebra.  
-I hope every readers can give me some suggestions, thank you.
+A small CPU-based 3D rasterizer written in C++. I studied Dmitry V. Sokolov's [Tiny Renderer](https://github.com/ssloy/tinyrenderer) as a learning reference, then implemented my own rendering pipeline and supporting math code.
 
-## Features
-- Model/View/Projection pipeline
-- Rasterization + Z-buffer
-- Perspective-correct interpolation (`1/w`)
-- Texture sampling (TGA)
-- Lambert lighting
+This is an educational project, not a production renderer.
 
-## Build & Run
-- Open the `.sln` in Visual Studio
-- Build `x64/Debug` or `x64/Release`
-- Run and get `output.tga`
+## What it implements
 
-## Notes (My Background)
-- I am a sophomore math major.
-- I used to struggle with C and pointers, so I wrote many comments to keep track of memory and data flow.
-- This project is my way to rebuild confidence and understand low-level graphics.
-- I focused on vector/matrix math and avoided using high-level graphics libraries.
+- Model, view, projection, and viewport transformations using 4×4 matrices.
+- Triangle rasterization using a screen-space bounding box and barycentric coordinates.
+- A Z-buffer for visibility / depth testing.
+- Perspective-correct interpolation of texture coordinates and vertex normals using reciprocal clip-space (w).
+- TGA texture sampling and simple Lambert diffuse lighting.
+- A small OBJ loader for the sample mesh.
 
-## AI Usage
-- I used AI as an assistant for about **20% - 30%** of the work.
-- Mainly for OBJ parsing details and some explanations, but the core pipeline is written by myself.
+The renderer runs on the CPU and writes a TGA image; it does not use OpenGL, Vulkan, Direct3D, or another GPU graphics API.
 
-## Current Question
-- My main confusion is still about how `1/w` works in perspective-correct interpolation.
+## Build and run
 
-## Assets
-- `african_head.obj`
-- `african_head_diffuse.tga`
+The current entry point uses the Windows `_getcwd` API, so this version is Windows/MSVC-oriented.
 
-> Please ensure assets are placed in the working directory.  
-> Thanks to every reader for your time and suggestions.
+Open a Visual Studio Developer Command Prompt in the repository root:
 
-## Repository Layout
-- `README.md`, `.gitignore`, `.sln` are in the repo root.
-- Source code is in the repo root (like `main.cpp`, `geometry.h`, `our_gl.*`, `model.*`).
-- Assets are in the repo root for now (`african_head.obj`, `african_head_diffuse.tga`).
-- Output file: `output.tga` (can be ignored if needed).
+```bat
+cl /nologo /std:c++17 /EHsc main.cpp our_gl.cpp model.cpp tgaimage.cpp /Fe:software-rasterizer.exe
+software-rasterizer.exe
+```
+
+Keep `african_head.obj` and `african_head_diffuse.tga` in the working directory. The program writes `output.tga`.
+
+## Learning and authorship
+
+I implemented the core rasterization pipeline myself after studying the Tiny Renderer tutorial. AI assistance accounted for an estimated 20–30% of the overall work, mainly around OBJ parsing details and explanations; the core matrix, rasterization, depth-testing, interpolation, and shading pipeline was written by me.
+
+The TGA image I/O helper (`tgaimage.cpp` and `tgaimage.h`) is adapted from the upstream Tiny Renderer implementation. Its required attribution and license notice are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Current limitations
+
+- The sample path assumes triangular faces; arbitrary polygon triangulation is not implemented.
+- There is no general homogeneous clipping stage.
+- The renderer has a fixed camera, resolution, and sample scene.
+- The implementation is intended for learning and experimentation, not performance or feature completeness.
